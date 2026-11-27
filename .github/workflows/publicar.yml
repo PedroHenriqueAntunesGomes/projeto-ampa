@@ -1,0 +1,101 @@
+# Publica o site na Cloudflare a cada envio para a branch main.
+# Tudo roda nos servidores do GitHub: o computador local não precisa acessar a Cloudflare.
+#
+# Segredos necessários (GitHub → Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   token da Cloudflare (Pages: Edit, D1: Edit, Workers R2 Storage: Edit, Account Settings: Read)
+#   CLOUDFLARE_ACCOUNT_ID  ID da conta da Cloudflare
+#   ADMIN_SQL              (opcional) conteúdo do scripts/admin.sql gerado por scripts/criar_admin.py
+
+name: Publicar na Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      criar_admin:
+        description: "Criar ou atualizar o admin usando o segredo ADMIN_SQL"
+        type: boolean
+        default: false
+      novo_segredo_sessao:
+        description: "Gerar um novo SESSION_SECRET (desconecta todos os admins)"
+        type: boolean
+        default: false
+
+concurrency: publicar
+
+permissions:
+  contents: read
+
+env:
+  PROJETO: ampa
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Conferir segredos
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Cadastre os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID no repositório."
+            exit 1
+          fi
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+
+      - name: Banco de dados D1 (cria se não existir)
+        run: |
+          pegar_id() { npx wrangler d1 list --json | jq -r '.[] | select(.name=="ampa-db") | .uuid'; }
+          ID=$(pegar_id)
+          if [ -z "$ID" ]; then
+            npx wrangler d1 create ampa-db
+            ID=$(pegar_id)
+          fi
+          echo "Banco: $ID"
+          sed -i "s/^database_id = .*/database_id = \"$ID\"/" wrangler.toml
+
+      - name: Espaço das fotos R2 (cria se não existir)
+        run: |
+          if ! npx wrangler r2 bucket list | grep -q "ampa-fotos"; then
+            npx wrangler r2 bucket create ampa-fotos
+          fi
+
+      - name: Tabelas do banco
+        run: npx wrangler d1 execute ampa-db --remote --file=schema.sql
+
+      - name: Projeto Pages e chave da sessão
+        run: |
+          if npx wrangler pages project create "$PROJETO" --production-branch main; then
+            echo "Projeto criado: gerando SESSION_SECRET."
+            openssl rand -hex 32 | npx wrangler pages secret put SESSION_SECRET --project-name "$PROJETO"
+          elif [ "${{ inputs.novo_segredo_sessao }}" = "true" ]; then
+            openssl rand -hex 32 | npx wrangler pages secret put SESSION_SECRET --project-name "$PROJETO"
+          else
+            echo "Projeto já existe; SESSION_SECRET mantido."
+          fi
+
+      - name: Criar ou atualizar admin
+        if: ${{ inputs.criar_admin }}
+        env:
+          ADMIN_SQL: ${{ secrets.ADMIN_SQL }}
+        run: |
+          if [ -z "$ADMIN_SQL" ]; then
+            echo "::error::Cadastre o segredo ADMIN_SQL (conteúdo do scripts/admin.sql)."
+            exit 1
+          fi
+          printf '%s\n' "$ADMIN_SQL" > "$RUNNER_TEMP/admin.sql"
+          npx wrangler d1 execute ampa-db --remote --file="$RUNNER_TEMP/admin.sql"
+          rm -f "$RUNNER_TEMP/admin.sql"
+
+      - name: Publicar site
+        run: npx wrangler pages deploy --project-name "$PROJETO" --branch main --commit-dirty=true

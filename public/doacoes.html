@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doações · AMPA</title>
+  <meta name="description" content="Doe ração, remédios e utensílios para os animais da AMPA.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="secao">
+    <div class="container">
+      <h1>Doe remédios, utensílios e comida</h1>
+      <p class="sub">Veja o que a AMPA mais precisa agora e avise o que você pode doar. A gente entra em contato para combinar a entrega ou a retirada.</p>
+
+      <div id="necessidades" class="grade" style="margin-top:28px"><p class="vazio">Carregando…</p></div>
+
+      <div class="duas-colunas" style="margin-top:40px">
+        <section class="cartao" id="oferta">
+          <h2>Quero doar</h2>
+          <form id="form-doacao" class="form" novalidate>
+            <div class="form-2">
+              <label>Categoria
+                <select name="categoria" required>
+                  <option value="comida">Comida (ração, petiscos)</option>
+                  <option value="remedio">Remédios</option>
+                  <option value="utensilio">Utensílios (potes, coleiras, cobertores…)</option>
+                </select>
+              </label>
+              <label>Quantidade <input name="quantidade" maxlength="60" placeholder="Ex.: 2 sacos de 15 kg"></label>
+            </div>
+            <label>O que você vai doar? <input name="item" required maxlength="120"></label>
+            <div class="form-2">
+              <label>Seu nome <input name="nome" required maxlength="80" autocomplete="name"></label>
+              <label>WhatsApp ou e-mail <input name="contato" required maxlength="120"></label>
+            </div>
+            <fieldset>
+              <legend>Entrega</legend>
+              <div class="checks">
+                <label class="check"><input type="radio" name="forma" value="entrega" checked> Eu levo até a AMPA</label>
+                <label class="check"><input type="radio" name="forma" value="retirada"> Preciso que retirem</label>
+              </div>
+            </fieldset>
+            <label>Observação <small>(opcional: endereço para retirada, validade do remédio…)</small> <textarea name="observacao" maxlength="500"></textarea></label>
+            <div class="armadilha" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-primario" type="submit">Avisar a AMPA</button>
+            <div id="msg-doacao" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="cartao" id="info-entrega">
+          <h2>Onde entregar</h2>
+          <div id="entrega"><p class="vazio">Carregando…</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/paginas/doacoes.js"></script>
+</body>
+</html>

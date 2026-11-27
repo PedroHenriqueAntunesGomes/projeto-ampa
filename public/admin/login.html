@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entrar · Painel AMPA</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="cartao login-caixa">
+      <h1 style="font-size:2rem">Painel AMPA</h1>
+      <p class="sub">Área restrita para a equipe.</p>
+      <form id="form" class="form" novalidate>
+        <label>E-mail <input name="email" type="email" required autocomplete="username"></label>
+        <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+        <button class="btn btn-primario" type="submit">Entrar</button>
+        <div id="msg" aria-live="polite"></div>
+      </form>
+      <p class="sub" style="margin-top:16px;font-size:.9rem">Esqueceu a senha? Peça ao responsável técnico para redefinir (veja o README).</p>
+      <p><a href="/">← Voltar ao site</a></p>
+    </div>
+  </main>
+  <script type="module" src="/js/paginas/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "ampa-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site da AMPA: adoção de animais, doação via PIX, voluntários e doações gerais (Cloudflare Pages + D1 + R2).",
+  "scripts": {
+    "dev": "wrangler pages dev --port 8788",
+    "db:local": "wrangler d1 execute ampa-db --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute ampa-db --remote --file=schema.sql",
+    "admin:local": "wrangler d1 execute ampa-db --local --file=scripts/admin.sql",
+    "admin:remote": "wrangler d1 execute ampa-db --remote --file=scripts/admin.sql",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}

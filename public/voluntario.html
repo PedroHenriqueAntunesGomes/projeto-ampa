@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seja voluntário · AMPA</title>
+  <meta name="description" content="Cadastre-se como voluntário da AMPA.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="secao">
+    <div class="container">
+      <h1>Seja voluntário</h1>
+      <p class="sub">Preencha o cadastro. A equipe da AMPA analisa cada pedido e, depois da aprovação, você recebe acesso ao grupo de voluntários com escalas e avisos.</p>
+
+      <div class="duas-colunas" style="margin-top:28px">
+        <section class="cartao">
+          <h2>Cadastro</h2>
+          <form id="form-cadastro" class="form" novalidate>
+            <label>Nome completo <input name="nome" required maxlength="80" autocomplete="name"></label>
+            <div class="form-2">
+              <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+              <label>WhatsApp <input name="telefone" type="tel" required maxlength="30" placeholder="(11) 99999-9999" autocomplete="tel"></label>
+            </div>
+            <label>Cidade / bairro <input name="cidade" maxlength="80"></label>
+            <label>Disponibilidade <small>Dias e horários em que pode ajudar</small>
+              <input name="disponibilidade" maxlength="200" placeholder="Ex.: sábados de manhã"></label>
+            <fieldset>
+              <legend>Como gostaria de ajudar?</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="interesses" value="Cuidados com os animais"> Cuidados com os animais</label>
+                <label class="check"><input type="checkbox" name="interesses" value="Feiras de adoção"> Feiras de adoção</label>
+                <label class="check"><input type="checkbox" name="interesses" value="Lar temporário"> Lar temporário</label>
+                <label class="check"><input type="checkbox" name="interesses" value="Transporte"> Transporte</label>
+                <label class="check"><input type="checkbox" name="interesses" value="Redes sociais e fotos"> Redes sociais e fotos</label>
+                <label class="check"><input type="checkbox" name="interesses" value="Eventos e arrecadação"> Eventos e arrecadação</label>
+              </div>
+            </fieldset>
+            <label>Conte um pouco sobre você <small>(opcional)</small> <textarea name="mensagem" maxlength="1000"></textarea></label>
+            <div class="armadilha" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-primario" type="submit">Enviar cadastro</button>
+            <div id="msg-cadastro" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="cartao">
+          <h2>Já se cadastrou?</h2>
+          <p class="sub">Consulte se seu cadastro já foi aprovado.</p>
+          <form id="form-status" class="form" novalidate>
+            <label>E-mail <input name="email" type="email" required autocomplete="email"></label>
+            <label>WhatsApp informado no cadastro <input name="telefone" type="tel" required autocomplete="tel"></label>
+            <button class="btn btn-secundario" type="submit">Consultar</button>
+          </form>
+          <div id="msg-status" aria-live="polite" style="margin-top:16px"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/paginas/voluntario.js"></script>
+</body>
+</html>

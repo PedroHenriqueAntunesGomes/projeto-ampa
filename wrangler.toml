@@ -1,0 +1,19 @@
+name = "ampa"
+pages_build_output_dir = "public"
+compatibility_date = "2024-11-01"
+
+# Banco de dados (Cloudflare D1).
+# Depois de rodar `npx wrangler d1 create ampa-db`, cole aqui o database_id que aparecer.
+[[d1_databases]]
+binding = "DB"
+database_name = "ampa-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Fotos dos animais (Cloudflare R2).
+# Criar com: npx wrangler r2 bucket create ampa-fotos
+[[r2_buckets]]
+binding = "FOTOS"
+bucket_name = "ampa-fotos"
+
+# SESSION_SECRET é um segredo: local em .dev.vars, produção com
+# npx wrangler pages secret put SESSION_SECRET

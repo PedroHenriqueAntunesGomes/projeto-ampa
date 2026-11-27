@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel · AMPA</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="secao">
+    <div class="container" id="app" hidden>
+      <div class="admin-topo">
+        <div>
+          <h1 style="font-size:2rem;margin:0">Painel AMPA</h1>
+          <p class="sub" style="margin:0" id="quem"></p>
+        </div>
+        <div class="botoes">
+          <a class="btn btn-contorno btn-pequeno" href="/" target="_blank">Ver site</a>
+          <button class="btn btn-perigo btn-pequeno" id="sair" type="button">Sair</button>
+        </div>
+      </div>
+
+      <nav class="abas" role="tablist">
+        <button type="button" role="tab" data-aba="animais" class="ativo">Animais</button>
+        <button type="button" role="tab" data-aba="voluntarios">Voluntários <span class="contador oculto" id="cont-vol"></span></button>
+        <button type="button" role="tab" data-aba="ofertas">Doações recebidas <span class="contador oculto" id="cont-of"></span></button>
+        <button type="button" role="tab" data-aba="necessidades">O que precisamos</button>
+        <button type="button" role="tab" data-aba="config">Configurações</button>
+        <button type="button" role="tab" data-aba="conta">Minha conta</button>
+      </nav>
+
+      <!-- ANIMAIS -->
+      <section data-painel="animais">
+        <div class="duas-colunas">
+          <div class="cartao">
+            <h2 id="titulo-animal">Cadastrar animal</h2>
+            <form id="form-animal" class="form" novalidate>
+              <input type="hidden" name="id">
+              <label>Nome <input name="nome" required maxlength="60"></label>
+              <div class="form-2">
+                <label>Espécie
+                  <select name="especie"><option value="cachorro">Cachorro</option><option value="gato">Gato</option><option value="outro">Outro</option></select>
+                </label>
+                <label>Sexo
+                  <select name="sexo"><option value="macho">Macho</option><option value="femea">Fêmea</option></select>
+                </label>
+                <label>Porte
+                  <select name="porte"><option value="pequeno">Pequeno</option><option value="medio">Médio</option><option value="grande">Grande</option></select>
+                </label>
+                <label>Idade <input name="idade" maxlength="40" placeholder="Ex.: 2 anos"></label>
+              </div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="castrado" value="1"> Castrado(a)</label>
+                <label class="check"><input type="checkbox" name="vacinado" value="1"> Vacinado(a)</label>
+              </div>
+              <label>Descrição <small>Personalidade, história, cuidados especiais</small>
+                <textarea name="descricao" maxlength="2000"></textarea></label>
+              <label>Status
+                <select name="status"><option value="disponivel">Disponível para adoção</option><option value="adotado">Adotado</option><option value="oculto">Oculto (não aparece no site)</option></select>
+              </label>
+              <label>Foto <small>JPG, PNG ou WEBP. É reduzida automaticamente.</small>
+                <input name="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <div id="foto-atual"></div>
+              <div class="botoes">
+                <button class="btn btn-primario" type="submit">Salvar</button>
+                <button class="btn btn-contorno oculto" type="button" id="cancelar-animal">Cancelar edição</button>
+              </div>
+              <div id="msg-animal" aria-live="polite"></div>
+            </form>
+          </div>
+          <div>
+            <div class="subfiltro" id="filtro-animais">
+              <button type="button" class="btn btn-contorno btn-pequeno ativo" data-f="">Todos</button>
+              <button type="button" class="btn btn-contorno btn-pequeno" data-f="disponivel">Disponíveis</button>
+              <button type="button" class="btn btn-contorno btn-pequeno" data-f="adotado">Adotados</button>
+              <button type="button" class="btn btn-contorno btn-pequeno" data-f="oculto">Ocultos</button>
+            </div>
+            <div id="lista-animais" class="lista-admin"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOLUNTÁRIOS -->
+      <section data-painel="voluntarios" hidden>
+        <p class="sub">Novos cadastros chegam como <strong>pendentes</strong>. Só quem você aprovar recebe o link do grupo e o aviso para voluntários (configure em "Configurações").</p>
+        <div class="subfiltro" id="filtro-vol">
+          <button type="button" class="btn btn-contorno btn-pequeno ativo" data-f="pendente">Pendentes</button>
+          <button type="button" class="btn btn-contorno btn-pequeno" data-f="aprovado">Aprovados</button>
+          <button type="button" class="btn btn-contorno btn-pequeno" data-f="recusado">Recusados</button>
+          <button type="button" class="btn btn-contorno btn-pequeno" data-f="">Todos</button>
+        </div>
+        <div id="lista-vol" class="lista-admin"></div>
+      </section>
+
+      <!-- OFERTAS -->
+      <section data-painel="ofertas" hidden>
+        <p class="sub">Pessoas que avisaram pelo site o que vão doar. Entre em contato e marque como recebida quando chegar.</p>
+        <div id="lista-ofertas" class="lista-admin"></div>
+      </section>
+
+      <!-- NECESSIDADES -->
+      <section data-painel="necessidades" hidden>
+        <div class="duas-colunas">
+          <div class="cartao">
+            <h2>Adicionar item</h2>
+            <p class="sub">Aparece na página "Doações" do site.</p>
+            <form id="form-nec" class="form" novalidate>
+              <label>Item <input name="item" required maxlength="120" placeholder="Ex.: Ração para filhotes"></label>
+              <div class="form-2">
+                <label>Categoria
+                  <select name="categoria"><option value="comida">Comida</option><option value="remedio">Remédio</option><option value="utensilio">Utensílio</option></select>
+                </label>
+                <label>Prioridade
+                  <select name="prioridade"><option value="alta">Urgente</option><option value="media" selected>Precisamos</option><option value="baixa">Bem-vindo</option></select>
+                </label>
+              </div>
+              <button class="btn btn-primario" type="submit">Adicionar</button>
+              <div id="msg-nec" aria-live="polite"></div>
+            </form>
+          </div>
+          <div id="lista-nec" class="lista-admin"></div>
+        </div>
+      </section>
+
+      <!-- CONFIG -->
+      <section data-painel="config" hidden>
+        <form id="form-config" class="form cartao" novalidate style="max-width:760px">
+          <h2>PIX</h2>
+          <label>Chave PIX <small>CPF/CNPJ, e-mail, chave aleatória ou telefone no formato <strong>+5511999999999</strong></small><input name="pix_chave" maxlength="120"></label>
+          <div class="form-2">
+            <label>Nome do favorecido <small>Como está no banco (até 25 letras)</small><input name="pix_nome" maxlength="60"></label>
+            <label>Cidade <small>Até 15 letras</small><input name="pix_cidade" maxlength="60"></label>
+          </div>
+          <h2 style="margin-top:12px">Contato</h2>
+          <div class="form-2">
+            <label>WhatsApp <small>Com DDD</small><input name="whatsapp" maxlength="30" placeholder="(11) 99999-9999"></label>
+            <label>E-mail <input name="email_contato" type="email" maxlength="120"></label>
+            <label>Instagram <input name="instagram" maxlength="80" placeholder="@ampa"></label>
+            <label>Horário para entregas <input name="horario" maxlength="120" placeholder="Seg a sáb, 9h às 17h"></label>
+          </div>
+          <label>Endereço para entrega de doações <input name="endereco" maxlength="200"></label>
+          <h2 style="margin-top:12px">Voluntários aprovados</h2>
+          <label>Link do grupo (WhatsApp/Telegram) <small>Só aparece para voluntários aprovados</small><input name="link_grupo_voluntarios" maxlength="300" placeholder="https://chat.whatsapp.com/..."></label>
+          <label>Mensagem para voluntários aprovados <textarea name="aviso_voluntarios" maxlength="1000"></textarea></label>
+          <button class="btn btn-primario" type="submit">Salvar configurações</button>
+          <div id="msg-config" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- MINHA CONTA -->
+      <section data-painel="conta" hidden>
+        <form id="form-conta" class="form cartao" novalidate style="max-width:520px">
+          <h2>Login e senha do admin</h2>
+          <p class="sub">Altere o e-mail de acesso, a senha ou os dois. Ao trocar a senha, quem estiver logado em outro aparelho é desconectado.</p>
+          <label>E-mail de login <input name="novo_email" type="email" required autocomplete="username"></label>
+          <label>Nova senha <small>Deixe em branco para manter a atual. Mínimo 8 caracteres.</small>
+            <input name="nova_senha" type="password" minlength="8" autocomplete="new-password"></label>
+          <label>Confirmar nova senha <input name="confirmar_senha" type="password" autocomplete="new-password"></label>
+          <hr style="border:0;border-top:1px dashed var(--borda);width:100%">
+          <label>Senha atual <small>Obrigatória para salvar qualquer alteração</small>
+            <input name="senha_atual" type="password" required autocomplete="current-password"></label>
+          <button class="btn btn-primario" type="submit">Salvar alterações</button>
+          <div id="msg-conta" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

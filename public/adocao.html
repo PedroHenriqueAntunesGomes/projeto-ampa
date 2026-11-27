@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adote · AMPA</title>
+  <meta name="description" content="Cães e gatos resgatados pela AMPA esperando um lar.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="secao">
+    <div class="container">
+      <h1>Adote um amigo</h1>
+      <p class="sub">Todos os animais são entregues com acompanhamento da AMPA. Clique em um deles para conhecer melhor e falar com a gente.</p>
+
+      <div class="filtros" role="search">
+        <select id="f-especie" aria-label="Espécie">
+          <option value="">Todas as espécies</option>
+          <option value="cachorro">Cachorros</option>
+          <option value="gato">Gatos</option>
+          <option value="outro">Outros</option>
+        </select>
+        <select id="f-sexo" aria-label="Sexo">
+          <option value="">Macho e fêmea</option>
+          <option value="macho">Macho</option>
+          <option value="femea">Fêmea</option>
+        </select>
+        <select id="f-porte" aria-label="Porte">
+          <option value="">Todos os portes</option>
+          <option value="pequeno">Pequeno</option>
+          <option value="medio">Médio</option>
+          <option value="grande">Grande</option>
+        </select>
+      </div>
+
+      <div id="lista" class="grade" aria-live="polite"><p class="vazio">Carregando…</p></div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/paginas/adocao.js"></script>
+</body>
+</html>
